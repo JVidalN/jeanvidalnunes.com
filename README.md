@@ -1,57 +1,62 @@
-<h1 align="center">
-    JeanVidalNunes.com - Resume
-</h1>
-<h4 align="center">
-    This project is the source code of my online resume, available at: https://jeanvidalnunes.com
-</h4>
+# jeanvidalnunes.dev
 
-### Blue Theme
-![Preview Blue Theme](https://github.com/jvidaln/jeanvidalnunes.com/blob/master/blue.png?raw=true)
+Personal site for **Jean Nunes** — a connection hub (not a classic multi-theme resume page): selected cases, writing from Dev.to, experience, and skills in a two-column workspace UI.
 
-### Green Theme
-![Preview Green Theme](https://github.com/jvidaln/jeanvidalnunes.com/blob/master/green.png?raw=true)
+Live: [jeanvidalnunes.dev](https://jeanvidalnunes.dev)
 
-### Dark Theme
-![Preview Dark Theme](https://github.com/jvidaln/jeanvidalnunes.com/blob/master/dark.png?raw=true)
+## Stack
 
-## Start
+- [Next.js](https://nextjs.org/) 13 (Pages Router)
+- React 18
+- Tailwind CSS
+- [pnpm](https://pnpm.io/)
+- Node **22.x** (see `package.json` `engines`)
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
+## Run locally
 
-### Prerequisites
-
-You need NodeJS and NPM installed on your machine.
-
-```
-npm install
-npm run dev
+```bash
+pnpm install
+pnpm dev
 ```
 
-## Layout
+Then open [http://localhost:3000](http://localhost:3000).
 
-I created the layout using the Figma and i used the Midjorney AI to create a template for me. Also, i was inspired by two other templates. You can find the file [here](https://www.figma.com/file/UO5lwvrvvGx0LA1CSVQXjN/WebSite---Resume?node-id=16%3A834&t=6I3o6HBViWMGQ368-1).
+Production-style preview:
 
-## Production
+```bash
+pnpm build
+pnpm start
+```
 
-This project will be put into production using [Vercel](https://vercel.com/).
+## Project layout (high level)
 
-## Technologies used
+| Path | Role |
+| --- | --- |
+| `pages/index.js` | Homepage — loads Dev.to posts and renders the Workspace |
+| `components/Workspace/` | Two-column UI (nav + detail panel, theme + locale) |
+| `data/profile.js` | Shared identity / links |
+| `data/i18n.js` | EN / PT copy for the workspace |
+| `hooks/blog/` | Dev.to fetch helpers |
+| `public/images/` | Profile photo and assets |
+| `public/assets/` | CV PDF |
 
-* [NextJS](https://nextjs.org/) -The React Framework.
-* [TailwindCSS](https://tailwindcss.com/) - A utility-first CSS framework for
-rapidly building custom designs.
-* [Figma](https://figma.com/) - Online prototyping tool.
-* [PurgeCSS](https://purgecss.com/) - Remove unused CSS. 
+## Features
+
+- Left column: About, Cases, Writing, Experience, Skills & education
+- Right panel: detail view (sticky header, resize, Esc / × to close)
+- Language toggle (EN default / PT) and light / dark theme (persisted in `localStorage`)
+- Writing: article body from Dev.to API, with a discreet link to the original post
+
+## Historical README
+
+The previous site README (themed resume, Blue/Green/Dark previews, older npm/Vercel notes) is preserved at:
+
+[`docs/archive/README-resume-themes.md`](docs/archive/README-resume-themes.md)
 
 ## Author
 
-* **Jean Vidal** - [LinkedIn](https://www.linkedin.com/in/jvidalnunes/)
-
+**Jean Vidal** — [LinkedIn](https://www.linkedin.com/in/jvidalnunes/)
 
 ## License
 
-This project is licensed under the MIT - see [LICENSE.md](LICENSE.md) for more information.
-
-## Acknowledgments
-
-* This project was inspired during English classes of the [Decode English](https://go.devpleno.com/decode-english) course, in addition to being inspired by the Meyawo Template from [DevCRUD](http://www.devcrud.com/), as well as using the [Midjourney](https://www.midjourney.com/) AI to create a base template.
+See [LICENSE.md](LICENSE.md) if present in the repo.
