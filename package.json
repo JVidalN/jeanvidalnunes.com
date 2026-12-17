@@ -2,7 +2,7 @@
   "name": "jean-vidal-resume",
   "version": "1.0.0",
   "description": "My Personal WebSite",
-  "homepage": "www.jeanvidalnunes.com",
+  "homepage": "https://jeanvidalnunes.dev",
   "main": "index.js",
   "scripts": {
     "dev": "next",
