@@ -1,14 +1,15 @@
 import React from 'react';
 import Blog from '../components/Blog';
+import CaseStudies from '../components/CaseStudies';
 import Education from '../components/Education';
+import Experience from '../components/Experience';
 import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import Nav from '../components/Nav';
 import PageHead from '../components/PageHead';
-import Repos from '../components/Repos';
+import Skills from '../components/Skills';
 import Summary from '../components/Summary';
 import { blogFetcher } from '../hooks/blog/index';
-import { repositoryFetcher } from '../hooks/repository/index';
 
 const Index = (props) => {
   return (
@@ -46,8 +47,10 @@ const Index = (props) => {
           <Nav />
           <Hero />
           <Summary />
+          <Experience />
+          <Skills />
           <Education />
-          <Repos repos={props.repos} />
+          <CaseStudies />
           <Blog posts={props.blog} />
           <Footer currentYear={props.currentYear} />
         </div>
@@ -57,42 +60,15 @@ const Index = (props) => {
 };
 
 export async function getStaticProps() {
-  const repos = await getReposData();
   const blog = await getBlogData();
 
   return {
     props: {
       currentYear: new Date().getFullYear(),
-      repos,
       blog,
     },
     revalidate: 60,
   };
-}
-
-export async function getReposData() {
-  const data = await repositoryFetcher(
-    'https://api.github.com/users/jvidaln/repos'
-  );
-
-  const result = data?.map(async (repo) => {
-    let languages = Object.keys(await repositoryFetcher(repo.languages_url));
-    let topics = (await repositoryFetcher(`${repo.url}/topics`)).names;
-
-    if (topics.some((t) => t === 'portfolio')) {
-      return {
-        id: repo.id,
-        name: repo.name,
-        description: repo.description,
-        url: repo.html_url,
-        languages,
-      };
-    }
-  });
-
-  const filteredRepos = (await Promise.all(result)).filter((repo) => !!repo);
-
-  return filteredRepos;
 }
 
 export async function getBlogData() {
@@ -100,8 +76,11 @@ export async function getBlogData() {
     'https://dev.to/api/articles?username=jvidaln'
   );
 
+  if (!Array.isArray(data)) {
+    return [];
+  }
+
   const result = data.map((post) => {
-    console.log('Post data:', post);
     return {
       id: post.id,
       title: post.title,

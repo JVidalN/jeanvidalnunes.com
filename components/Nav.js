@@ -4,14 +4,21 @@ import ThemeChanger from '../components/ThemeChanger';
 
 import { FaBars } from 'react-icons/fa'
 
-const menus = ['Home', 'About', 'Portfolio', 'Blog'];
+const menus = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Work', href: '#work' },
+  { label: 'Blog', href: '#blog' },
+];
 
 const Nav = () => {
   const [toggleMenu, setToggleMenu] = useState(false);
 
   return (
     <nav className="flex flex-row items-center justify-evenly pt-7 font-['Baloo_2'] font-bold text-th-text">
-      <Link className='text-3xl' href='/'>Jean Vidal</Link>
+      <Link className='text-3xl' href='/'>Jean Nunes</Link>
       <ul
         className={`
           text-xl 
@@ -36,13 +43,13 @@ const Nav = () => {
       >
         {
           menus.map(
-            (menu) => <li key={menu} className='max-md:flex max-md:items-center max-md:justify-center'>
+            (menu) => <li key={menu.label} className='max-md:flex max-md:items-center max-md:justify-center'>
               <Link
-                href={menu === 'Home' ? '/' : `#${menu.toLowerCase()}`}
+                href={menu.href}
                 scroll={false}
                 className='menu-items'
               >
-                {menu}
+                {menu.label}
               </Link>
             </li>
           )

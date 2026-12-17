@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
-import { FaDev, FaGithub, FaLinkedin, FaTwitter, FaYoutube } from 'react-icons/fa'
+import { FaDev, FaGithub, FaLinkedin, FaYoutube } from 'react-icons/fa'
 
 const ContactMe = () => {
   return (
@@ -20,11 +20,6 @@ const ContactMe = () => {
           </Link>
           <Link href='https://youtube.com/jvidalnunes' target='_blank' title='Youtube Channel'>
             <FaYoutube
-              className='fa-icons'
-            />
-          </Link>
-          <Link href='https://twitter.com/JVidalN' target='_blank' title='Twitter'>
-            <FaTwitter
               className='fa-icons'
             />
           </Link>

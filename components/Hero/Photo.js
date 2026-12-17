@@ -43,7 +43,7 @@ const Photo = () => {
         >
           <Image
             src='/images/jean-vidal.png'
-            alt='Jean Vidal'
+            alt='Jean Nunes'
             width={350}
             height={350}
             className='
